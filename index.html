@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>detektiv</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background-color: #f2f2f2;
+    }
+    input[type="text"] {
+      padding: 10px;
+      font-size: 18px;
+      width: 100px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    #output {
+      margin-top: 30px;
+      font-size: 20px;
+      color: green;
+      font-weight: bold;
+    }
+    #error {
+      margin-top: 20px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Odemkni tajemství</h1>
+  <p>Zadej malými písmeny místo, kde je uvězněn Profesor X:</p>
+
+  <input type="text" id="codeInput" maxlength="8" />
+  <br>
+  <button onclick="checkCode()">Odemknout</button>
+
+  <div id="output" style="display: none;">
+   Výborně, agente! 
+Místo jsi určil správně – knihovna.
+
+Profesor X byl skutečně ukryt právě zde – mezi starými mapami a zaprášenými spisy. Unesla ho tajná organizace ČERNÁ KAPKA, která se snaží zabránit zveřejnění jeho nejnovějšího objevu!
+
+Profesor totiž odhalil způsob, jak vyčistit znečištěné řeky a jezera bez použití chemikálií – jen pomocí přírodních látek. Jeho výzkum by mohl zachránit životní prostředí po celém světě! Ale právě to se někomu nehodí…
+
+Naštěstí jsi přišel včas! Díky tobě se spustila ZÁCHRANNÁ MISE – tým složený 
+z nejlepších agentů, detektivů i knihovníků se právě chystá vtrhnout do knihovny 
+a profesora osvobodit.
+
+💡 <strong>Ale pozor: ČERNÁ KAPKA se jen tak nevzdá. Napadá tě, proč by chtěli 
+zabránit tak úžasnému objevu? 
+A jakými dalšími způsoby lze přírodu ještě chránit?...</strong>
+  </div>
+  <div id="error"></div>
+
+  <script>
+    function checkCode() {
+      const input = document.getElementById('codeInput').value;
+      const output = document.getElementById('output');
+      const error = document.getElementById('error');
+
+      if (input === "knihovna") {
+        output.style.display = 'block';
+        error.textContent = '';
+      } else {
+        output.style.display = 'none';
+        error.textContent = 'Nesprávný kód. Zkus to znovu.';
+      }
+    }
+  </script>
+
+</body>
+</html>
